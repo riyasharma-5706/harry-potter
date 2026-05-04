@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hogwarts Full Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            padding-top: 80px;
+            /* for fixed navbar */
+            background: #0a0a0a;
+            color: white;
+            font-family: Arial;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #home {
+            height: 60vh;
+            animation: zoomIn 2s ease;
+        }
+
+        #home::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-bottom: 1px solid gold;
+        }
+
+
+        /* CINEMATIC TEXT */
+        .hero h1 {
+            font-size: 70px;
+            color: gold;
+            text-shadow: 0 0 20px gold;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cinematic 1.5s ease forwards;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 30px;
+            color: #ddd;
+            opacity: 0;
+            animation: cinematic 1.5s ease forwards;
+            animation-delay: 0.5s;
+            text-shadow: 0 0 20px rgb(255, 253, 244);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: gold;
+            color: black;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shine effect */
+        .btn::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, white, transparent);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Hover */
+        .btn:hover {
+            background: white;
+            box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+        }
+
+        @keyframes cinematic {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 97%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid gold;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            color: gold;
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px gold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: gold;
+            text-shadow: 0 0 10px gold;
+        }
+
+        /* BUTTON */
+        .btn {
+            padding: 12px 25px;
+            background: gold;
+            color: black;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            margin: 20px auto;
+
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, white, transparent);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: white;
+            box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+        }
+
+        .btni {
+            padding: 12px 25px;
+            background: gold;
+            color: black;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            align-self: center;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+        }
+
+        .btni::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, white, transparent);
+            top: 0;
+            left: -100%;
+            transition: 0.5s;
+        }
+
+        .btni:hover::before {
+            left: 100%;
+        }
+
+        .btni:hover {
+            background: white;
+            box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+        }
+
+
+        /* STARS */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            animation: moveStars 80s linear infinite;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            color: rgb(255, 254, 249);
+            text-shadow: 0 0 20px gold;
+            font-size: 70px;
+            padding-top: 60px;
+            text-align: center;
+        }
+
+        /* CARDS */
+        .card {
+            width: 100%;
+            height: 360px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px gold;
+            z-index: 10;
+        }
+
+        .inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .card.flipped .inner {
+            transform: rotateY(180deg);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            background: black;
+            overflow: hidden;
+            border: 1px solid gold;
+            color: gold;
+            text-shadow: 0 0 20px gold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .front h3 {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 0;
+            text-shadow: 0 0 20px gold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            padding: 20px;
+            font-size: 20px;
+            justify-content: center;
+
+        }
+
+        /* FORM */
+        .form-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .magic-form {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            border: 1px solid gold;
+            text-shadow: 0 0 20px gold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .magic-form input,
+        .magic-form select,
+        .magic-form textarea {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid gold;
+            background: #111;
+            color: white;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .magic-form input:focus,
+        .magic-form select:focus,
+        .magic-form textarea:focus {
+            box-shadow: 0 0 10px gold;
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px;
+        }
+
+        .about-card {
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid gold;
+            text-align: center;
+            transition: 0.4s;
+            text-shadow: 0 0 20px gold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px gold;
+        }
+
+        /* house*/
+        .houses-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            /* 👈 forces single line */
+            gap: 20px;
+            overflow-x: auto;
+            /* 👈 allows scroll if screen is small */
+        }
+
+        .house {
+            background: #111;
+            border-radius: 15px;
+            text-align: center;
+            padding-bottom: 10px;
+            border: 1px solid gold;
+            text-shadow: 0 0 20px gold;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        .house img {
+            width: 100%;
+            height: 600px;
+            object-position: center;
+            /* keeps focus centered */
+            border-radius: 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #111;
+            border-top: 1px solid gold;
+            padding: 30px 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="magic-trail"></div>
+    <div class="stars"></div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">Hogwarts Dashboard</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#characters">Characters</a>
+            <a href="#houses">Houses</a>
+            <a href="#form">Form</a>
+            <a href="#about">About Us</a>
+        </div>
+    </div>
+
+    <audio id="bg-music" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- HOME -->
+    <div id="home" class="hero">
+        <h1>Welcome to Hogwarts</h1>
+        <p>Explore the magical world of witches, wizards and houses</p>
+        <button class="btn">Enter Hogwarts</button>
+    </div>
+    
+
+   <h2 id="characters" class="section-title">Characters</h2>
+
+<div class="grid">
+
+    <!-- Harry -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/e6/57/c2/e657c217bf690088543bb16ed37005ae.jpg">
+                <h3>Harry Potter</h3>
+            </div>
+            <div class="back">
+                Harry Potter is a brave and determined young wizard known for defeating dark forces. Famous for his lightning-shaped scar, he shows courage, loyalty, and selflessness.
+            </div>
+        </div>
+    </div>
+
+    <!-- Hermione -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/2d/db/ed/2ddbedc1073c5400bb9c99352c5d6c00.jpg">
+                <h3>Hermione Granger</h3>
+            </div>
+            <div class="back">
+                Hermione is intelligent, hardworking, and resourceful. She uses knowledge and logic to solve problems and support her friends.
+            </div>
+        </div>
+    </div>
+
+    <!-- Ron -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/3c/6c/37/3c6c37f765ce8cf3cfc92cb89949e099.jpg">
+                <h3>Ron Weasley</h3>
+            </div>
+            <div class="back">
+                Ron is loyal and funny. He supports his friends through every challenge and proves his bravery when it matters most.
+            </div>
+        </div>
+    </div>
+
+    <!-- Dumbledore -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/b5/99/8c/b5998ca42e3a85cccc1b8a7fcbd10c18.jpg">
+                <h3>Albus Dumbledore</h3>
+            </div>
+            <div class="back">
+                Dumbledore is wise and powerful. He guides students and protects the wizarding world with intelligence and kindness.
+            </div>
+        </div>
+    </div>
+
+    <!-- Snape -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/24/26/57/2426574ea9a1349c07046482e864e202.jpg">
+                <h3>Severus Snape</h3>
+            </div>
+            <div class="back">
+                Snape is strict and mysterious. His actions reveal deep loyalty and sacrifice beneath a cold personality.
+            </div>
+        </div>
+    </div>
+
+    <!-- McGonagall -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/fb/ca/fb/fbcafb73f8ac3723f36cf64288a79667.jpg">
+                <h3>McGonagall</h3>
+            </div>
+            <div class="back">
+                McGonagall is disciplined and fair. She values courage and always supports her students.
+            </div>
+        </div>
+    </div>
+
+    <!-- Hagrid -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/44/d4/dd/44d4dd5d886f8cf5f2fc2bdf24015697.jpg">
+                <h3>Hagrid</h3>
+            </div>
+            <div class="back">
+                Hagrid is kind and gentle. He loves magical creatures and is a loyal friend.
+            </div>
+        </div>
+    </div>
+
+    <!-- Voldemort -->
+    <div class="card" onclick="this.classList.toggle('flipped')">
+        <div class="inner">
+            <div class="front">
+                <img src="https://i.pinimg.com/736x/b7/12/4b/b7124bc6a3777583e1c2df4f15b6eeb1.jpg">
+                <h3>Voldemort</h3>
+            </div>
+            <div class="back">
+                Voldemort is the most feared dark wizard, obsessed with power and immortality.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+            <!-- HOUSES -->
+            <h2 id="houses" class="section-title">Hogwarts Houses</h2>
+
+            <div class="house grid">
+                <div class="house">
+                    <img src="https://i.pinimg.com/736x/96/86/5a/96865a39d4f4473e8e060e244e484b6e.jpg">
+                    <h1 style="color: gold">Gryffindor</h1>
+                    <h3>Brave and bold</h3>
+                </div>
+
+                <div class="house">
+                    <img src="https://i.pinimg.com/736x/5b/4b/79/5b4b790eac699e2e4620ade6bc827ad8.jpg">
+                    <h1 style="color: gold">Slytherin</h1>
+                    <h3>Clever and ambitious</h3>
+                </div>
+
+                <div class="house">
+                    <img src="https://i.pinimg.com/736x/d4/c8/e4/d4c8e420a673cc5f25e6562f173c32a3.jpg">
+                    <h1 style="color: gold">Ravenclaw</h1>
+                    <h3>Smart and wise</h3>
+                </div>
+
+                <div class="house">
+                    <img src="https://i.pinimg.com/736x/05/ee/31/05ee31c13b9f3fe341a00f58ec6d7265.jpg">
+                    <h1 style="color: gold">Hufflepuff</h1>
+                    <h3>Loyal and kind</h3>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <h2 id="form" class="section-title">Join Hogwarts</h2>
+
+            <div class="form-container">
+                <form class="magic-form">
+
+                    <div class="input-group">
+                        <label>Name</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Select House</label>
+                        <select required>
+                            <option value="">Choose your house</option>
+                            <option>Gryffindor</option>
+                            <option>Slytherin</option>
+                            <option>Ravenclaw</option>
+                            <option>Hufflepuff</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit</button>
+                </form>
+            </div>
+
+            <!-- ABOUT -->
+            <h2 id="about" class="section-title">About Us</h2>
+
+            <div class="about-container">
+                <div class="about-card">
+                    <h3>Our Mission</h3>
+                    <p>Magical web experience inspired by Hogwarts.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>What We Do</h3>
+                    <p>We build interactive and animated UI designs.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Our Vision</h3>
+                    <p>To help students grow in web development.</p>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <h2>Hogwarts Dashboard</h2>
+                <p>© 2026 Hogwarts. All rights reserved.</p>
+            </footer>
+
+</body>
+
+</html>
